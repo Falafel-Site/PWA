@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My App</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    input, button { font-size: 16px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>To-Do App</h1>
+  <input id="taskInput" placeholder="Add a task">
+  <button onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const list = document.getElementById("taskList");
+      const item = document.createElement("li");
+      item.textContent = input.value;
+      list.appendChild(item);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
